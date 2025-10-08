@@ -1,0 +1,88 @@
+ <style>
+        /* Definición de colores verdes para que coincidan con la imagen */
+        .text-main-green {
+            color: #4CAF50; /* Verde principal para títulos y énfasis */
+        }
+        .bg-button-green {
+            background-color: #4CAF50; /* Verde para el botón Guardar */
+        }
+    </style>
+<body class="bg-gray-50 p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-lg shadow-md">
+        
+        <h1 class="text-xl font-semibold mb-6 text-gray-700">
+            Gestión de Perfil
+        </h1>
+
+        <form class="space-y-6">
+            
+            <div>
+                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">
+                    Nombre Completo
+                </label>
+                <input id="nombre" name="nombre" type="text" value="Juan Pérez" 
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                              focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                    Correo Electrónico
+                </label>
+                <input id="email" name="email" type="email" value="juan.perez@email.com" 
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                              focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+            </div>
+
+            <div>
+                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">
+                    Teléfono
+                </label>
+                <input id="telefono" name="telefono" type="tel" value="+57 300 123 4567" 
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                              focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+            </div>
+
+            <div class="pt-6">
+                 <h2 class="text-base font-semibold text-main-green mb-4">
+                    Dirección de Recolección
+                </h2>
+            </div>
+            
+            <div>
+                <label for="direccion" class="block text-sm font-medium text-gray-700 mb-1">
+                    Dirección
+                </label>
+                <input id="direccion" name="direccion" type="text" value="Calle 123 #45-67, Bogotá" 
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                              focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+            </div>
+
+            <div>
+                <label for="ciudad" class="block text-sm font-medium text-gray-700 mb-1">
+                    Ciudad
+                </label>
+                <input id="ciudad" name="ciudad" type="text" value="Bogotá" 
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                              focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+            </div>
+
+            <div class="pt-8 flex justify-end space-x-4">
+                
+                <button type="button" 
+                        class="px-4 py-2 text-gray-700 font-semibold rounded-md border border-gray-300 bg-gray-100 shadow-sm 
+                               hover:bg-gray-200 transition duration-150 ease-in-out">
+                    Cancelar
+                </button>
+                
+                <button type="submit" 
+                        class="px-4 py-2 bg-button-green text-white font-semibold rounded-md shadow-md 
+                               hover:bg-green-600 transition duration-150 ease-in-out">
+                    Guardar Cambios
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>

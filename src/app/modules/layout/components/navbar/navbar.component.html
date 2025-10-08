@@ -1,0 +1,76 @@
+<ng-container *ngIf="user$ | async as user">
+  <nav class="bg-sky-700 border-gray-200 px-6 shadow-md" style="background-color: #38a169;">
+    <div class="flex flex-wrap justify-between items-center">
+      <div class="flex items-center">
+        <a routerLink="/app" (click)="viewpage(0)">
+          <img loading="lazy" class="w-20 mr-8" style="width: 4rem;" src="/assets/images/logo/logo-gradient-white-trello.png" alt="logo" />
+        </a>
+        <div class="flex items-center">
+          
+        </div>
+      </div>
+      <div class="flex items-center">
+        <div class="flex space-x-2">
+          <button type="button" class="flex rounded-full" aria-expanded="false" type="button"
+            (click)="isOpenOverlayAvatar = !isOpenOverlayAvatar" cdkOverlayOrigin #menuOverlay="cdkOverlayOrigin">
+           <img class="w-8 h-8 rounded-full" src="/assets/images/logo/user-love.png" alt="" /> 
+         <!--      <img class="w-8 h-8 rounded-full" src="/assets/images/login/user-love.png" alt="user photo" /> -->
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="menuOverlay"
+    [cdkConnectedOverlayOpen]="isOpenOverlayAvatar" (overlayOutsideClick)="isOpenOverlayAvatar = !isOpenOverlayAvatar">
+    <div class="z-50 my-4 w-60 text-base list-none bg-white rounded divide-y divide-gray-100 shadow">
+      <div class="py-2 px-4 text-center relative">
+        <button (click)="isOpenOverlayAvatar = !isOpenOverlayAvatar"
+          class="block text-sm text-gray-900 absolute right-3 top-3">
+          <fa-icon [icon]="faClose"></fa-icon>
+        </button>
+      </div>
+      <div class="py-3 px-4 flex items-center space-x-4">
+        <!-- <img class="w-10 h-10 rounded-full" [src]="user?.avatar" alt="" /> -->
+         <img class="w-10 h-10 rounded-full" src="/assets/images/logo/user.png" alt="" />
+        <div class="space-y-1">
+          <div>{{user?.name}}</div>
+          <div class="text-sm text-gray-500">{{user?.email}}</div>
+        </div>
+      </div>
+      <ul class="py-1">
+        <li  *ngIf="gettype() ==='1'" (click)="viewpage(0)">
+          <a routerLink="/app/profile" 
+            class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Mi perfil</a>
+        </li>
+        <li  *ngIf="gettype() ==='1'" (click)="viewpage(1)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Programar Recolección</a>
+        </li>
+        <li  *ngIf="gettype() ==='1'" (click)="viewpage(2)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Historial de Recolecciones</a>
+        </li>
+        <li  *ngIf="gettype() ==='1'" (click)="viewpage(3)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Mis Puntos</a>
+        </li>
+
+         <li  *ngIf="gettype() ==='2'" (click)="viewpage(4)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Registrar Recolección</a>
+        </li>
+         <li *ngIf="gettype() ==='2'" (click)="viewpage(5)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Reportes</a>
+        </li>
+         
+         <li *ngIf="gettype() ==='3'" (click)="viewpage(6)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Usuarios y Roles</a>
+        </li>
+         <li *ngIf="gettype() ==='3'" (click)="viewpage(7)">
+          <a class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-400">Fórmula de Puntos</a>
+        </li>
+       </ul>
+      <ul class="py-1">
+        <li>
+          <button (click)="logout()" class="block py-2 px-4 text-sm text-gray-700">Cerrar Sesión</button>
+        </li>
+      </ul>
+    </div>
+  </ng-template> 
+</ng-container>

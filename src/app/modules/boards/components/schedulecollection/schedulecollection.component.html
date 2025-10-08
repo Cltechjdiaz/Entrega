@@ -1,0 +1,37 @@
+ <div class="main-content">
+        <h1>Programar Recolección</h1>
+
+        <div class="form-container">
+            <h2>Solicitar Nueva Recolección</h2>
+            <form>
+                <div class="form-group">
+                    <label for="residue-type">Tipo de Residuo:</label>
+                    <select id="residue-type" name="residue-type" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="inorganico">Inorgánicos Reciclables</option>
+                        <option value="peligroso">Peligrosos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Frecuencia (solo para Inorgánicos):</label>
+                    <div>
+                        <input type="radio" id="programada" name="frecuencia" value="programada">
+                        <label for="programada">Programada</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="demanda" name="frecuencia" value="demanda">
+                        <label for="demanda">Por Demanda</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pickup-date">Fecha de Recolección:</label>
+                    <input type="date" id="pickup-date" name="pickup-date" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+

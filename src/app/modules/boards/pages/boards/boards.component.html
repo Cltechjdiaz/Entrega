@@ -1,0 +1,1152 @@
+<style>
+  /* Definición de colores verdes para que coincidan con la imagen */
+  .text-main-green {
+    color: #4CAF50;
+    /* Verde principal para títulos y énfasis */
+  }
+
+  .bg-button-green {
+    background-color: #4CAF50;
+    /* Verde para el botón */
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+    display: flex;
+  }
+
+  /* Estilos para el menú lateral */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+    display: flex;
+  }
+
+  .sidebar {
+    width: 250px;
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 1.2em;
+  }
+
+  .sidebar-header p {
+    font-size: 0.9em;
+    color: #ccc;
+  }
+
+  .sidebar-nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+  }
+
+  .sidebar-nav a:hover,
+  .sidebar-nav a.active {
+    background-color: #555;
+  }
+
+
+
+
+
+  /* Estilos para el contenido principal */
+  .main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    box-sizing: border-box;
+  }
+
+  .main-content h1 {
+    color: #38a169;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  /* Estilos para las tarjetas de información */
+  .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .card h2 {
+    margin-top: 0;
+    color: #38a169;
+    font-size: 1.2em;
+  }
+
+  .points-section {
+    text-align: center;
+  }
+
+  .points-section .points {
+    font-size: 48px;
+    font-weight: bold;
+    color: #f6ad55;
+    margin: 10px 0;
+  }
+
+  .points-section .redeem-btn {
+    background-color: #f6ad55;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-buttons a {
+    background-color: #4a5568;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* Estilos para la tabla */
+  .table-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-top: 30px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: #38a169;
+    color: white;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 15px;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #38a169;
+    color: white;
+  }
+
+  tr:hover {
+    background-color: #f1f1f1;
+  }
+
+  .summary-box {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  /* Estilos para el contenido principal */
+  .main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    box-sizing: border-box;
+  }
+
+  .main-content h1 {
+    color: #38a169;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  /* Estilos para el contenedor de la tabla y los filtros */
+  .table-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-top: 20px;
+    padding: 20px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+  }
+
+  .filters .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .filters label {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #555;
+  }
+
+  .filters input,
+  .filters select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: #38a169;
+    color: white;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .summary-box {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+  }
+
+  /* Estilos para las secciones de puntos */
+  .points-summary {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .points-summary h2 {
+    margin-top: 0;
+    color: #38a169;
+  }
+
+  .points-summary .points {
+    font-size: 60px;
+    font-weight: bold;
+    color: #f6ad55;
+    margin: 10px 0;
+  }
+
+  .redeem-btn {
+    background-color: #f6ad55;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  .redeem-btn:hover {
+    background-color: #e39d48;
+  }
+
+  /* Estilos para la tabla de historial de puntos */
+  .history-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .history-container h2 {
+    color: #38a169;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  thead {
+    background-color: #38a169;
+    color: white;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .route-info {
+    background-color: #e6f4e6;
+    padding: 15px;
+    border-left: 5px solid #38a169;
+    margin-bottom: 20px;
+  }
+
+  .route-info h2 {
+    margin: 0;
+  }
+
+  .pickup-list {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .pickup-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .pickup-item:last-child {
+    border-bottom: none;
+  }
+
+  .pickup-details {
+    flex-grow: 1;
+  }
+
+  .pickup-details h3 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #333;
+  }
+
+  .pickup-details p {
+    margin: 5px 0 0;
+    font-size: 0.9em;
+    color: #777;
+  }
+
+  .pickup-item .status {
+    font-weight: bold;
+    color: #f6ad55;
+  }
+
+  .register-btn {
+    background-color: #38a169;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-container h2 {
+    color: #38a169;
+    margin-top: 0;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font-size: 1em;
+  }
+
+  .submit-btn {
+    background-color: #38a169;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 20px;
+  }
+
+  .main-content h1 {
+    color: #38a169;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  .report-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+  }
+
+  .report-section h2 {
+    color: #38a169;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-top: 0;
+  }
+
+  .filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+  }
+
+  .filters .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .filters label {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #555;
+  }
+
+  .filters input,
+  .filters select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  thead {
+    background-color: #38a169;
+    color: white;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .dashboard-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+  }
+
+  .dashboard-section h2 {
+    color: #38a169;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-top: 0;
+  }
+
+  .cta-button {
+    background-color: #38a169;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  thead {
+    background-color: #38a169;
+    color: white;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .action-buttons a {
+    margin-right: 5px;
+    color: #4299e1;
+    text-decoration: none;
+  }
+
+  .action-buttons a:last-child {
+    color: #e53e3e;
+  }
+       .main-content h1 { color: #38a169; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        .settings-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .settings-container h2 { color: #38a169; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-top: 0; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .save-btn {
+            background-color: #38a169;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+        }
+</style>
+<div class="main-content" *ngIf="dato ==='0' && type === '1'">
+  <h1>Dashboard de Recolecciones</h1>
+  <div class="dashboard-cards">
+    <div class="card points-section">
+      <h2>Tus Puntos Acumulados</h2>
+      <div class="points">1250</div>
+      <p>¡Sigue reciclando y gana más puntos!</p>
+      <a href="#" class="redeem-btn">Canjear Puntos</a>
+    </div>
+
+    <div class="card">
+      <h2>Próximas Recolecciones</h2>
+      <ul>
+        <li><strong>Orgánicos:</strong> Viernes, 25 de Septiembre</li>
+        <li><strong>Inorgánicos:</strong> Miércoles, 23 de Septiembre (Programada)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Acciones Rápidas</h2>
+      <div class="cta-buttons">
+        <a href="#">Solicitar Recolección Inorgánicos</a>
+        <a href="#">Solicitar Recolección Peligrosos</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Progreso de Reciclaje</h2>
+      <p>¡Has reciclado <strong>55 Kg</strong> en el último mes!</p>
+      <div style="height: 150px; background-color: #f0f0f0; border-radius: 5px;"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 5px;padding: 0px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha y Hora</th>
+          <th>Tipo de Residuo</th>
+          <th>Peso (Kg)</th>
+          <th>Puntos Ganados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-18 10:30</td>
+          <td>Inorgánicos</td>
+          <td>5.2</td>
+          <td>52</td>
+        </tr>
+        <tr>
+          <td>2025-09-11 09:00</td>
+          <td>Orgánicos</td>
+          <td>-</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td>2025-09-05 15:45</td>
+          <td>Peligrosos</td>
+          <td>-</td>
+          <td>30</td>
+        </tr>
+        <tr>
+          <td>2025-09-04 11:20</td>
+          <td>Inorgánicos</td>
+          <td>8.1</td>
+          <td>81</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-lg shadow-md" *ngIf="dato ==='1' && type === '1'">
+
+  <h1 class="text-2xl sm:text-3xl font-bold mb-6 text-main-green border-b pb-2">
+    Programar Recolección
+  </h1>
+
+  <div class="space-y-6">
+    <h2 class="text-xl font-semibold text-main-green mb-4">
+      Solicitar Nueva Recolección
+    </h2>
+
+    <form>
+      <div>
+        <label for="tipoResiduo" class="block text-gray-700 font-medium mb-1">
+          Tipo de Residuo:
+        </label>
+        <select id="tipoResiduo" name="tipoResiduo"
+          class="block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 
+                                                                     focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+          <option value="" disabled selected>Seleccione un tipo</option>
+          <option value="organico">Orgánico</option>
+          <option value="inorganico">Inorgánico</option>
+          <option value="especial">Especial</option>
+        </select>
+      </div>
+
+      <div class="pt-4 border-t border-gray-100">
+        <p class="block text-gray-700 font-medium mb-3">
+          Frecuencia (solo para inorgánicos):
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex items-center">
+            <input id="frecuenciaProgramada" name="frecuencia" type="radio" checked
+              class="text-main-green focus:ring-main-green h-4 w-4 border-gray-300">
+            <label for="frecuenciaProgramada" class="ml-3 text-gray-700">
+              Programada
+            </label>
+          </div>
+
+          <div class="flex items-center">
+            <input id="frecuenciaDemanda" name="frecuencia" type="radio"
+              class="text-main-green focus:ring-main-green h-4 w-4 border-gray-300">
+            <label for="frecuenciaDemanda" class="ml-3 text-gray-700">
+              Por Demanda
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-gray-100">
+        <label for="fechaRecoleccion" class="block text-gray-700 font-medium mb-1">
+          Fecha de Recolección:
+        </label>
+        <div class="relative">
+          <input id="fechaRecoleccion" name="fechaRecoleccion" type="text" placeholder="dd / mm / aaaa" class="block w-full border border-gray-300 rounded-md shadow-sm py-2 pl-3 pr-10 
+                                      focus:border-main-green focus:ring focus:ring-main-green focus:ring-opacity-50">
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <button type="submit" class="w-full sm:w-auto px-6 py-2 bg-button-green text-white font-semibold rounded-md shadow-md 
+                                   hover:bg-green-600 transition duration-150 ease-in-out">
+          Enviar Solicitud
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='2' && type === '1'">
+  <h1>Historial de Recolecciones</h1>
+
+  <div class="table-container">
+    <div class="filters">
+      <div class="form-group">
+        <label for="start-date">Fecha Desde:</label>
+        <input type="date" id="start-date">
+      </div>
+      <div class="form-group">
+        <label for="end-date">Fecha Hasta:</label>
+        <input type="date" id="end-date">
+      </div>
+      <div class="form-group">
+        <label for="residue-type-filter">Tipo de Residuo:</label>
+        <select id="residue-type-filter">
+          <option value="all">Todos</option>
+          <option value="organico">Orgánicos</option>
+          <option value="inorganico">Inorgánicos</option>
+          <option value="peligroso">Peligrosos</option>
+        </select>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha y Hora</th>
+          <th>Tipo de Residuo</th>
+          <th>Peso (Kg)</th>
+          <th>Puntos Ganados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-18 10:30</td>
+          <td>Inorgánicos</td>
+          <td>5.2</td>
+          <td>52</td>
+        </tr>
+        <tr>
+          <td>2025-09-11 09:00</td>
+          <td>Orgánicos</td>
+          <td>-</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td>2025-09-05 15:45</td>
+          <td>Peligrosos</td>
+          <td>-</td>
+          <td>30</td>
+        </tr>
+        <tr>
+          <td>2025-09-04 11:20</td>
+          <td>Inorgánicos</td>
+          <td>8.1</td>
+          <td>81</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-box">
+      <p><strong>Total Puntos Acumulados:</strong> 213</p>
+      <p><strong>Total Kg Reciclados (Inorgánicos):</strong> 13.3</p>
+    </div>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='3' && type === '1'">
+  <h1>Mis Puntos</h1>
+
+  <div class="points-summary">
+    <h2>Puntos Acumulados</h2>
+    <div class="points">1250</div>
+    <p>¡Has hecho una gran diferencia! Canjea tus puntos por descuentos.</p>
+    <a href="#" class="redeem-btn">Canjear Puntos</a>
+  </div>
+
+  <div class="history-container">
+    <h2>Historial de Puntos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Descripción</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-18</td>
+          <td>Puntos por recolección de inorgánicos</td>
+          <td>+52</td>
+        </tr>
+        <tr>
+          <td>2025-09-11</td>
+          <td>Puntos por recolección de orgánicos</td>
+          <td>+50</td>
+        </tr>
+        <tr>
+          <td>2025-09-05</td>
+          <td>Puntos por recolección de peligrosos</td>
+          <td>+30</td>
+        </tr>
+        <tr>
+          <td>2025-08-25</td>
+          <td>Canje de puntos - Descuento en tienda</td>
+          <td>-200</td>
+        </tr>
+        <tr>
+          <td>2025-08-20</td>
+          <td>Puntos por recolección de inorgánicos</td>
+          <td>+75</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='0' && type === '2' || dato ==='2' && type === '2'">
+  <h1>Mi Ruta del Día</h1>
+  <div class="route-info">
+    <h2>Ruta del 22 de Septiembre, 2025</h2>
+    <p>Localidad: Suba</p>
+  </div>
+  <div class="pickup-list">
+    <div class="pickup-item">
+      <div class="pickup-details">
+        <h3>Turno #1 - Juan Pérez</h3>
+        <p>Dirección: Calle 123 #45-67 | Tipo: Inorgánicos</p>
+      </div>
+      <a href="#" class="register-btn">Registrar Recolección</a>
+    </div>
+    <div class="pickup-item">
+      <div class="pickup-details">
+        <h3>Turno #2 - Ana Gómez</h3>
+        <p>Dirección: Carrera 8 #10-20 | Tipo: Orgánicos</p>
+      </div>
+      <a href="#" class="register-btn">Registrar Recolección</a>
+    </div>
+    <div class="pickup-item">
+      <div class="pickup-details">
+        <h3>Turno #3 - Carlos Ruiz</h3>
+        <p>Dirección: Av. Principal #30-50 | Tipo: Peligrosos</p>
+      </div>
+      <a href="#" class="register-btn">Registrar Recolección</a>
+    </div>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='4' && type === '2'">
+  <h1>Registrar Recolección</h1>
+  <div class="form-container">
+    <h2>Recolección de Juan Pérez (Turno #1)</h2>
+    <form>
+      <div class="form-group">
+        <label for="weight">Peso (kg) - Material Inorgánico:</label>
+        <input type="number" id="weight" name="weight" step="0.1" placeholder="Ej: 5.2" required>
+      </div>
+      <div class="form-group">
+        <label for="photo">Subir Evidencia (Opcional):</label>
+        <input type="file" id="photo" name="photo">
+      </div>
+      <div class="form-group">
+        <label for="status">Estado de la Recolección:</label>
+        <select id="status" name="status">
+          <option value="pendiente">Pendiente</option>
+          <option value="recolectada" selected>Recolectada</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="points">Puntos Calculados:</label>
+        <input type="text" id="points" name="points" value="52 puntos" disabled>
+      </div>
+      <button type="submit" class="submit-btn">Guardar Recolección</button>
+    </form>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='5' && type === '2'">
+  <h1>Reportes de Recolección</h1>
+  <div class="report-section">
+    <h2>Reporte por Usuario</h2>
+    <div class="filters">
+      <div class="form-group">
+        <label for="user-filter">Usuario:</label>
+        <select id="user-filter">
+          <option>Juan Pérez</option>
+          <option>Ana Gómez</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="start-date-user">Fecha Desde:</label>
+        <input type="date" id="start-date-user">
+      </div>
+      <div class="form-group">
+        <label for="end-date-user">Fecha Hasta:</label>
+        <input type="date" id="end-date-user">
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha y Hora</th>
+          <th>Tipo</th>
+          <th>Peso (kg)</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-18 10:30</td>
+          <td>Inorgánico</td>
+          <td>5.2</td>
+          <td>52</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="report-section">
+    <h2>Reporte Total por Localidad</h2>
+    <div class="filters">
+      <div class="form-group">
+        <label for="locality-filter">Localidad:</label>
+        <select id="locality-filter">
+          <option>Suba</option>
+          <option>Chapinero</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="start-date-total">Fecha Desde:</label>
+        <input type="date" id="start-date-total">
+      </div>
+      <div class="form-group">
+        <label for="end-date-total">Fecha Hasta:</label>
+        <input type="date" id="end-date-total">
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Residuo</th>
+          <th>Total de Recolecciones</th>
+          <th>Peso Total (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inorgánicos</td>
+          <td>150</td>
+          <td>650.5</td>
+        </tr>
+        <tr>
+          <td>Orgánicos</td>
+          <td>210</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Peligrosos</td>
+          <td>30</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='3' && type === '3'|| dato ==='0' && type === '3'">
+  <h1>Reportes del Sistema</h1>
+  <div class="report-section">
+    <h2>Reporte por Usuario</h2>
+    <div class="filters">
+      <div class="form-group"><label>Usuario:</label><select>
+          <option>Juan Pérez</option>
+        </select></div>
+      <div class="form-group"><label>Fecha Desde:</label><input type="date"></div>
+      <div class="form-group"><label>Fecha Hasta:</label><input type="date"></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tipo</th>
+          <th>Peso (kg)</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-18</td>
+          <td>Inorgánico</td>
+          <td>5.2</td>
+          <td>52</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="report-section">
+    <h2>Reporte Total por Localidad y Tipo</h2>
+    <div class="filters">
+      <div class="form-group"><label>Localidad:</label><select>
+          <option>Suba</option>
+        </select></div>
+      <div class="form-group"><label>Fecha Desde:</label><input type="date"></div>
+      <div class="form-group"><label>Fecha Hasta:</label><input type="date"></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Residuo</th>
+          <th>Total de Recolecciones</th>
+          <th>Peso Total (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Inorgánicos</td>
+          <td>150</td>
+          <td>650.5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='6' && type === '3'">
+  <h1>Gestión de Usuarios y Empresas</h1>
+  <div class="dashboard-section">
+    <h2>Usuarios</h2>
+    <a href="#" class="cta-button">Crear Nuevo Usuario</a>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Juan Pérez</td>
+          <td>juan.p@email.com</td>
+          <td>Usuario</td>
+          <td class="action-buttons">
+            <a href="#">Editar</a> | <a href="#">Eliminar</a>
+          </td>
+        </tr>
+        <tr>
+          <td>María López</td>
+          <td>maria.l@email.com</td>
+          <td>Recolector</td>
+          <td class="action-buttons">
+            <a href="#">Editar</a> | <a href="#">Eliminar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dashboard-section">
+    <h2>Empresas Recolectoras</h2>
+    <a href="#" class="cta-button">Crear Nueva Empresa</a>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre de la Empresa</th>
+          <th>Contacto</th>
+          <th>Especialidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>EcoRecycle S.A.S.</td>
+          <td>Ana P.</td>
+          <td>Inorgánicos, Peligrosos</td>
+          <td class="action-buttons">
+            <a href="#">Editar</a> | <a href="#">Eliminar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="main-content" *ngIf="dato ==='7' && type === '3'">
+  <h1>Configuración de Puntos</h1>
+  <div class="settings-container">
+    <h2>Fórmula para Asignación de Puntos</h2>
+    <form>
+      <div class="form-group">
+        <label for="formula">Fórmula:</label>
+        <textarea id="formula" name="formula"
+          rows="3">puntos = kg_reciclado * factor_puntos_base + puntos_extra_organicos</textarea>
+      </div>
+      <div class="form-group">
+        <label>Ejemplo de Cálculo:</label>
+        <p>Si se recolectan 5 kg de material inorgánico y se tiene un factor de 10 puntos por kg, el cálculo sería: 5 *
+          10 = 50 puntos.</p>
+      </div>
+      <button type="submit" class="save-btn">Guardar Cambios</button>
+    </form>
+  </div>
+</div>

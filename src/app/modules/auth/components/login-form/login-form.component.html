@@ -1,0 +1,74 @@
+<h1 class="text-center font-bold py-2 text-gray-700"></h1>
+<form [formGroup]="form" novalidate class="space-y-4" (ngSubmit)="doLogin()">
+  <div class="mb-4">
+    <div class="relative w-full">
+      <button type="button" class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" tabindex="-1">
+        <fa-icon [icon]="faIdCardClip"></fa-icon>
+      </button>
+      <select id="documentType" formControlName="documentType" class="block w-full border rounded pl-10 py-2
+                border-gray-300 shadow-sm focus:border-indigo-300  
+                focus:ring focus:ring-indigo-200 focus:ring-opacity-50"  (change)="onDocumentTypeChange($event)">
+        <option *ngFor="let doc of documentType" [value]="doc.id">
+          {{ doc.name }}
+        </option>
+      </select>
+    </div>
+    <div *ngIf="form.controls.documentType.invalid && form.controls.documentType.touched"
+      class="text-red-500 text-xs mt-1">
+      Debe seleccionar el tipo de usuario
+    </div>
+  </div>
+
+  <div>
+    <div class="relative w-full">
+      <button type="button" class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500" tabindex="-1">
+        <fa-icon [icon]="faIdCard"></fa-icon>
+      </button>
+      <input #nameInput formControlName="email" placeholder="Digite el correo" type="email"
+        [class.border-red-500]="form.controls.email.touched && form.controls.email.invalid" class="block w-full border rounded pl-10 py-2
+                border-gray-300 shadow-sm focus:border-indigo-300 
+                focus:ring focus:ring-indigo-200 focus:ring-opacity-50" />
+    </div>
+    <div *ngIf="form.controls.email.touched && form.controls.email.invalid">
+      <p *ngIf="form.controls.email.hasError('required')" class="font-medium text-red-500 text-xs mt-1 ml-1">
+        El campo es obligatorio
+      </p>
+      <p *ngIf="form.controls.email.hasError('email')" class="font-medium text-red-500 text-xs mt-1 ml-1">
+        El campo debe ser un correo válido
+      </p>
+    </div>
+    <div *ngIf="status === 'failed'">
+      <p class="font-medium text-red-500 text-xs mt-1 ml-1">
+        Credenciales inválidas
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="relative w-full">
+      <button type="button" class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+        tabindex="-1">
+        <fa-icon [icon]="faLock"></fa-icon>
+      </button>
+      <input formControlName="password"
+        [class.border-red-500]="form.controls.password.touched && form.controls.password.invalid"
+        placeholder="Contraseña" [type]="showPassword ? 'text' : 'password'" class="block w-full border rounded px-10 pr-10 py-2
+                border-gray-300 shadow-sm focus:border-indigo-300 
+                focus:ring focus:ring-indigo-200 focus:ring-opacity-50" />
+      <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+        (click)="showPassword = !showPassword" tabindex="-1">
+        <fa-icon [icon]="showPassword ? faEye : faEyeSlash"></fa-icon>
+      </button>
+    </div>
+    <div *ngIf="form.controls.password.touched && form.controls.password.invalid">
+      <p *ngIf="form.controls.password.hasError('required')" class="font-medium text-red-500 text-xs mt-1 ml-1">
+        El campo es obligatorio
+      </p>
+      <p *ngIf="form.controls.password.hasError('minlength')" class="font-medium text-red-500 text-xs mt-1 ml-1">
+        Este campo debe tener más de 6 caracteres.
+      </p>
+    </div>
+  </div>
+  <div>
+    <app-btn typeBtn="submit" color="success" [loading]="status === 'loading'">Inicio</app-btn>
+  </div>
+</form>
